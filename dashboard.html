@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Sarthi - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="page-background"></div>
+
+    <div class="dashboard-container">
+        <img src="assets/logo.png" alt="Krishi Sarthi Logo" class="dashboard-logo">
+        <button id="logout-btn">Logout</button>
+
+        <div class="card">
+            <h2><i class="fas fa-file-alt"></i> Soil Health Report</h2>
+            <p>Upload a clear picture of your soil health card to get started.</p>
+            
+            <input type="file" id="soil-report-input" accept="image/*" hidden>
+            <label for="soil-report-input" class="upload-label">
+                <i class="fas fa-camera"></i> Choose File
+            </label>
+            
+            <div id="image-preview-container" class="image-preview hidden">
+                <img id="image-preview" src="#" alt="Image Preview">
+            </div>
+            
+            <button id="upload-btn" class="upload-btn hidden">Upload and Analyze</button>
+            <p id="upload-message" class="message"></p>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+/* --- Imports & Base Styling --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    font-size: 16px; /* SETTING A LARGER BASE FONT SIZE */
+}
+
+/* --- Vibrant Background --- */
+.page-background {
+    position: fixed;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background-image: url('assets/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px); 
+    z-index: -1;
+}
+
+/* --- Main Container (Modernized Glassmorphism) --- */
+.dashboard-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.25); 
+    backdrop-filter: blur(15px); 
+    border-radius: 20px; 
+    padding: 35px 50px;
+    border: 1px solid rgba(255, 255, 255, 0.4); 
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4); 
+    color: #212121; 
+    width: 90%; /* Using % width for better scaling */
+    max-width: 900px; /* Increased max width slightly */
+    margin: 20px; 
+}
+
+h1 {
+    font-weight: 700; 
+    margin-bottom: 30px;
+    font-size: 2.8rem; /* Increased H1 size */
+    color: #004d40; 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+h1 i {
+    color: #388e3c; 
+}
+
+/* Dashboard Logo */
+.dashboard-logo {
+    width: 90px; 
+    margin: 0 auto 25px; 
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); 
+}
+
+/* --- Cards (Bolder Contrast) --- */
+.card {
+    background: #ffffff; 
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); 
+    color: #212121; 
+    text-align: left;
+    font-size: 1.1rem; /* Increased general text size inside cards */
+}
+
+.card h2 {
+    color: #388e3c; 
+    font-weight: 600;
+    font-size: 1.8rem; /* Increased H2 size */
+    margin-bottom: 15px;
+}
+
+.card h2 i {
+    margin-right: 12px;
+    color: #004d40; 
+}
+
+/* Row Layout */
+.card-row {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+.half-width {
+    width: 50%;
+}
+
+/* Highlighted card for suggestions (Action Color) */
+.highlight-card {
+    background: #e8f5e9; 
+    border: 2px solid #66bb6a; 
+    text-align: center;
+    padding: 35px;
+}
+.highlight-card h2 {
+    color: #1b5e20; 
+}
+.highlight-card h2 i {
+    color: #4caf50; 
+}
+
+/* --- Buttons and Interactive Elements --- */
+#logout-btn, .upload-label, .upload-btn, .back-link {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px; 
+    color: white;
+    font-size: 17px;
+    font-weight: 700; 
+    letter-spacing: 0.5px;
+    margin: 10px;
+}
+
+/* Logout Button */
+#logout-btn { background: #e53935; } 
+#logout-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(229, 57, 53, 0.6); }
+
+/* Choose File Label */
+.upload-label { background: #1e88e5; } 
+.upload-label:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(30, 136, 229, 0.6); }
+
+/* Upload/Analyze Button */
+.upload-btn { background: #43a047; } 
+.upload-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(67, 160, 71, 0.6); }
+
+/* Back Link (for navigation) */
+.back-link { 
+    background: #f1f1f1;
+    color: #333;
+    font-size: 15px;
+    padding: 10px 25px;
+    border: 1px solid #ddd;
+    box-shadow: none;
+}
+.back-link:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+/* Crop Suggestion Buttons (Pills) */
+#crop-suggestions .crop-choice {
+    background: #66bb6a; 
+    color: white;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    font-size: 16px; /* Ensuring readability for pill text */
+}
+#crop-suggestions .crop-choice:hover {
+    background: #4caf50;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Image Preview */
+.image-preview { 
+    margin-top: 20px; 
+    border: 2px dashed #66bb6a; 
+    padding: 10px; 
+    max-width: 350px; 
+    margin-left: auto; 
+    margin-right: auto; 
+    background: #f9f9f9;
+}
+.image-preview img { 
+    max-width: 100%; 
+    height: auto; 
+    border-radius: 8px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 20px;
+        max-width: 100%;
+        margin: 10px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    .card-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .half-width {
+        width: 100%;
+    }
+    .card h2 {
+        font-size: 1.4rem;
+    }
+    #logout-btn {
+        margin-top: 15px;
+    }
+}
